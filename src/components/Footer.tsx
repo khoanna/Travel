@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { WHATSAPP_NUMBER, WHATSAPP_HREF } from "@/lib/contact";
 import {
   ArrowRight,
   Phone,
@@ -47,8 +48,13 @@ export default function Footer() {
               </FooterInfo>
 
               <FooterInfo icon={<Phone className="h-5 w-5" />}>
-                <a href="tel:+84962193527" className="hover:text-gold">
-                  +84 96 219 35 27
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold"
+                >
+                  {WHATSAPP_NUMBER} (WhatsApp)
                 </a>
               </FooterInfo>
 
