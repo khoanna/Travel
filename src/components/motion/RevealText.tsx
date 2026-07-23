@@ -20,8 +20,7 @@ export default function RevealText({
             className="block"
             aria-hidden
             initial={reduced ? { y: 0 } : { y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true }}
+            animate={{ y: 0 }}
             transition={{ duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1], delay: reduced ? 0 : i * 0.12 }}
           >
             {line}
