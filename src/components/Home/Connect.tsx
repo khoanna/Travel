@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+// (Removed the unused next/image import to prevent linting warnings)
 
 /** tiny WhatsApp svg (không cần thêm thư viện) */
 function Connect(props: React.SVGProps<SVGSVGElement>) {
@@ -19,6 +19,15 @@ function Connect(props: React.SVGProps<SVGSVGElement>) {
     );
 }
 
+/** tiny Facebook svg (không cần thêm thư viện) */
+function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+        </svg>
+    );
+}
+
 type Person = {
     src: string;
     alt: string;
@@ -30,8 +39,9 @@ type ContactUsProps = {
     description?: string;
     ctaText?: string;
     ctaHref?: string;
-    whatsappNumber?: string; // hiển thị
-    whatsappHref?: string;   // link click
+    whatsappNumber?: string; 
+    whatsappHref?: string;   
+    facebookUrl?: string; // <-- Added to fix the TypeScript error
     people?: Person[];
 };
 
@@ -42,7 +52,7 @@ export default function ContactUs({
     ctaText = "Let’s Plan Together",
     ctaHref = "/tailor",
     whatsappNumber = "+84 35 914 4620",
-    facebookUrl = "https://www.facebook.com/61578139232634/", // Added your Facebook link
+    facebookUrl = "https://www.facebook.com/61578139232634/",
 }: ContactUsProps) {
     // Strip spaces and special characters for a valid WhatsApp API link
     const cleanWhatsapp = whatsappNumber.replace(/\D/g, "");
@@ -89,7 +99,8 @@ export default function ContactUs({
                             aria-label={`Chat with us on WhatsApp at ${whatsappNumber}`}
                         >
                             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-green-600 ring-1 ring-green-100 transition-colors group-hover:bg-green-500 group-hover:text-white">
-                                <MessageCircle className="h-5 w-5" /> 
+                                {/* Used the custom Connect SVG here */}
+                                <Connect className="h-6 w-6" /> 
                             </span>
                             <div className="leading-tight text-left">
                                 <div className="text-[11px] text-neutral-500 font-bold uppercase tracking-wider">Chat with us</div>
@@ -106,7 +117,8 @@ export default function ContactUs({
                             aria-label="Visit our Facebook page"
                         >
                             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                                <Facebook className="h-5 w-5" /> 
+                                {/* Used the custom Facebook SVG here */}
+                                <FacebookIcon className="h-5 w-5" /> 
                             </span>
                             <div className="leading-tight text-left">
                                 <div className="text-[11px] text-neutral-500 font-bold uppercase tracking-wider">Follow us</div>
