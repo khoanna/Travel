@@ -9,7 +9,6 @@ import {
     ChevronRight,
     CircleCheck,
     Plus,
-    Minus,
     SendHorizontal,
 } from "lucide-react";
 
