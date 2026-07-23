@@ -17,6 +17,7 @@ import { Navigation, Pagination, Autoplay, EffectCoverflow } from "swiper/module
 import "swiper/css";
 import "swiper/css/navigation";
 import BookingModal from "../BookForm";
+import { prefersReducedMotion } from "@/lib/motion/useReducedMotionSafe";
 import FadeUp from "@/components/motion/FadeUp";
 import Button from "@/components/ui/Button";
 
@@ -213,7 +214,7 @@ function Gallery({ images }: { images: string[] }) {
                 centeredSlides
                 loop
                 grabCursor
-                autoplay={{ delay: 3500, disableOnInteraction: false }}
+                autoplay={prefersReducedMotion() ? false : { delay: 3500, disableOnInteraction: false }}
                 speed={700}
                 effect="coverflow"
                 coverflowEffect={{

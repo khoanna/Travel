@@ -42,6 +42,7 @@ export default function RouteMap() {
           end: "+=1400",
           pin: true,
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
       tl.to(path, { strokeDashoffset: 0, ease: "none" });
@@ -63,12 +64,12 @@ export default function RouteMap() {
         </div>
         <div className="flex justify-center">
           <svg viewBox="0 0 360 540" className="h-[70vh] w-auto">
-            <path d={PATH_D} fill="none" stroke="#c9a24a" strokeWidth="3" strokeLinecap="round" opacity="0.25" />
-            <path ref={pathRef} d={PATH_D} fill="none" stroke="#c9a24a" strokeWidth="3" strokeLinecap="round" />
+            <path d={PATH_D} fill="none" stroke="var(--color-gold)" strokeWidth="3" strokeLinecap="round" opacity="0.25" />
+            <path ref={pathRef} d={PATH_D} fill="none" stroke="var(--color-gold)" strokeWidth="3" strokeLinecap="round" />
             {STOPS.map((s) => (
               <g key={s.name} className="route-pin">
-                <circle cx={s.x} cy={s.y} r="7" fill="#f5efe2" stroke="#c9a24a" strokeWidth="2" />
-                <text x={s.x + 14} y={s.y + 4} fill="#f5efe2" fontSize="14" fontFamily="serif">{s.name}</text>
+                <circle cx={s.x} cy={s.y} r="7" fill="var(--color-ivory)" stroke="var(--color-gold)" strokeWidth="2" />
+                <text x={s.x + 14} y={s.y + 4} fill="var(--color-ivory)" fontSize="14" fontFamily="serif">{s.name}</text>
               </g>
             ))}
           </svg>

@@ -39,7 +39,7 @@ export default function HeroParallax() {
       </div>
 
       <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center text-ivory/80">
-        <ChevronDown className="h-6 w-6 animate-bounce" />
+        <ChevronDown className="h-6 w-6 motion-safe:animate-bounce" />
       </div>
     </section>
   );
