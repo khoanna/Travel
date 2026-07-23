@@ -9,6 +9,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import Image from "next/image";
+import clsx from "clsx";
 
 /* =================== NAVBAR =================== */
 
@@ -23,6 +24,15 @@ export default function Navbar() {
 
   // Mobile
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Scroll state
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Click outside to close desktop mega
   useEffect(() => {
@@ -55,13 +65,18 @@ export default function Navbar() {
     closeTimerRef.current = setTimeout(() => setActiveMenu(null), delay);
   };
 
+  const linkColor = scrolled ? "text-ink" : "text-ivory";
+
   const desktopItems: Array<{ title: Exclude<MenuKey, null>; panel?: JSX.Element }> = [
     { title: "Tours", panel: <ToursPanel /> },
     { title: "Travel Guide", panel: <GuidePanel /> },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur">
+    <header className={clsx(
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+      scrolled ? "bg-ivory/95 backdrop-blur border-b border-ink/10 shadow-sm" : "bg-transparent",
+    )}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
@@ -86,8 +101,10 @@ export default function Navbar() {
               }}
             >
               <button
-                className={`relative cursor-pointer flex items-center gap-1 rounded-full px-3 py-2 transition-colors ${activeMenu === item.title ? "text-blue-600" : "text-neutral-800"
-                  }`}
+                className={clsx(
+                  `relative cursor-pointer flex items-center gap-1 rounded-full px-3 py-2 transition-colors`,
+                  activeMenu === item.title ? "text-gold" : linkColor,
+                )}
               >
                 {item.title}
                 {item.panel && (
@@ -97,7 +114,7 @@ export default function Navbar() {
                   />
                 )}
                 <span
-                  className={`absolute -bottom-0.5 left-0 h-[2px] bg-blue-600 transition-all duration-300 ${hoveredMenu === item.title || activeMenu === item.title ? "w-full" : "w-0"
+                  className={`absolute -bottom-0.5 left-0 h-[2px] bg-gold transition-all duration-300 ${hoveredMenu === item.title || activeMenu === item.title ? "w-full" : "w-0"
                     }`}
                 />
               </button>
@@ -119,9 +136,9 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/tailor"
-            className="hidden items-center gap-2 rounded-full border border-neutral-200 bg-white px-5 py-2 font-semibold shadow-sm transition-all duration-300 hover:bg-blue-600 hover:text-white md:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-gold px-5 py-2 font-semibold text-ink shadow-sm transition-all duration-300 hover:brightness-105 md:inline-flex"
           >
-            Tailor My Trip
+            Get free quote
             <SlidersHorizontal className="h-4 w-4" />
           </Link>
 
@@ -245,11 +262,11 @@ function Column({
 }) {
   return (
     <div>
-      <h3 className="mb-3 border-l-4 border-neutral-200 pl-2 font-semibold text-neutral-700">{title}</h3>
+      <h3 className="mb-3 border-l-4 border-neutral-200 pl-2 font-semibold text-forest">{title}</h3>
       <ul className={`${twoCols ? "grid grid-cols-2 gap-2" : "space-y-1"}`}>
         {items.map((t, i) => (
           <li key={i}>
-            <Link href={t.href} className="text-sm text-neutral-600 transition-colors hover:text-blue-600">
+            <Link href={t.href} className="text-sm text-neutral-600 transition-colors hover:text-gold">
               {t.title}
             </Link>
           </li>
@@ -308,7 +325,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link
             href="/tailor"
             onClick={onClose}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3 font-semibold text-white shadow-sm hover:bg-blue-700"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-forest px-4 py-3 font-semibold text-ivory shadow-sm hover:brightness-105"
           >
             <SlidersHorizontal className="h-4 w-4" />
             Tailor My Trip
@@ -433,7 +450,7 @@ function MobileDropdown({
 function MobileSubSection({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mb-3">
-      <div className="mb-2 text-xs font-bold uppercase tracking-wide text-blue-500">{label}</div>
+      <div className="mb-2 text-xs font-bold uppercase tracking-wide text-gold">{label}</div>
       <div className="space-y-1">{children}</div>
     </div>
   );
@@ -452,7 +469,7 @@ function MobileLink({
     <Link
       href={href}
       onClick={onClose}
-      className="block rounded-xl px-3 py-2 text-[15px] text-neutral-800 hover:bg-neutral-50"
+      className="block rounded-xl px-3 py-2 text-[15px] text-neutral-800 hover:bg-neutral-50 hover:text-gold"
     >
       {children}
     </Link>
@@ -471,7 +488,7 @@ function MobilePillLink({
     <Link
       href={href}
       onClick={onClose}
-      className="block rounded-xl border border-neutral-200 px-3 py-2 text-sm text-neutral-800 hover:border-blue-300 hover:bg-blue-50/70 hover:text-blue-700"
+      className="block rounded-xl border border-neutral-200 px-3 py-2 text-sm text-neutral-800 hover:border-gold hover:bg-gold/10 hover:text-forest"
     >
       {children}
     </Link>
