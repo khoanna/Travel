@@ -1,21 +1,25 @@
-import HeroBanner from "@/components/Home/Banner";
-import ContactUs from "@/components/Home/Connect";
-import ExperiencesShowcase from "@/components/Home/Experiences";
-import ExploreStyles from "@/components/Home/Explore";
-import FeaturesSection from "@/components/Home/Feature";
-import TopPicksVietnam from "@/components/Home/Tour";
+import HeroParallax from "@/components/scroll/HeroParallax";
+import TrustStrip from "@/components/Home/TrustStrip";
 import WhyTravelWithUs from "@/components/Home/WhyTravelWithUs";
+import RouteMap from "@/components/scroll/RouteMap";
+import HorizontalTours from "@/components/scroll/HorizontalTours";
+import ExploreStyles from "@/components/Home/Explore";
+import ExperiencesShowcase from "@/components/Home/Experiences";
+import FeaturesSection from "@/components/Home/Feature";
+import ConversionCTA from "@/components/Home/ConversionCTA";
 
 export default function Home() {
   return (
-    <div>
-      <HeroBanner />
+    <>
+      <HeroParallax />
+      <TrustStrip />
       <FeaturesSection />
-      <TopPicksVietnam />
+      <RouteMap />
+      <HorizontalTours />
       <ExploreStyles />
       <ExperiencesShowcase />
       <WhyTravelWithUs />
-      <ContactUs />
-    </div>
+      <ConversionCTA />
+    </>
   );
 }
