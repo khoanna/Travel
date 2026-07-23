@@ -62,9 +62,9 @@ export default function ExperiencesShowcase() {
 /* -------------------- Card -------------------- */
 function ExpCard({ item, className = "" }: { item: ExpItem; className?: string }) {
     return (
-        <article className={`relative overflow-hidden rounded-[28px] ring-1 ring-black/5 shadow-sm ${className}`}>
-            {/* use h-full to fill grid cell */}
-            <ImageParallax className="relative h-full" distance={30}>
+        <article className={`group relative overflow-hidden rounded-[28px] ring-1 ring-black/5 shadow-sm ${className}`}>
+            {/* Only the image drifts; caption + gradient stay fixed on top */}
+            <ImageParallax className="absolute inset-0" distance={28}>
                 <Image
                     src={item.src}
                     alt={item.title}
@@ -72,11 +72,11 @@ function ExpCard({ item, className = "" }: { item: ExpItem; className?: string }
                     className="object-cover"
                     sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                 />
-                <div className="absolute inset-0 rounded-[28px] bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
-                <h3 className="absolute inset-x-0 bottom-0 z-10 p-6 text-2xl font-extrabold leading-tight text-ivory drop-shadow">
-                    {item.title}
-                </h3>
             </ImageParallax>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
+            <h3 className="absolute inset-x-0 bottom-0 z-10 p-6 text-2xl font-extrabold leading-tight text-ivory drop-shadow">
+                {item.title}
+            </h3>
         </article>
     );
 }
