@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import ProgressRail from "@/components/motion/ProgressRail";
+import FloatingContact from "@/components/motion/FloatingContact";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,6 +37,7 @@ export default function RootLayout({
           <Footer />
         </SmoothScroll>
         <ProgressRail />
+        <FloatingContact />
       </body>
     </html>
   );
