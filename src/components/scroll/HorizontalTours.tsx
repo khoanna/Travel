@@ -1,92 +1,77 @@
 "use client";
 
 import { useRef } from "react";
-import clsx from "clsx";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
-import { prefersReducedMotion, useReducedMotionSafe } from "@/lib/motion/useReducedMotionSafe";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, Autoplay } from "swiper/modules";
+import type { Swiper as SwiperClass } from "swiper";
+import "swiper/css";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import FadeUp from "@/components/motion/FadeUp";
 import TourCard from "@/components/Card/Tour";
 import { tourList } from "@/data";
+import { prefersReducedMotion } from "@/lib/motion/useReducedMotionSafe";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
+/**
+ * A drag/arrow tour carousel (Swiper). Replaces the earlier pinned horizontal
+ * scroll: no scroll-hijacking, natural height (no dead space), clean on mobile.
+ */
 export default function HorizontalTours() {
-  const root = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotionSafe();
-
-  useGSAP(
-    () => {
-      // Only pin + scrub the horizontal scroll on real desktop viewports.
-      // Mobile/tablet get a natural native swipe (see overflow classes below).
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
-        if (prefersReducedMotion()) return;
-        const el = track.current!;
-        const distance = el.scrollWidth - el.clientWidth;
-        if (distance <= 0) return;
-        gsap.to(el, {
-          x: -distance,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: () => `+=${distance}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
-    },
-    { scope: root },
-  );
-
-  // Desktop pins and fills the viewport; mobile/reduced is a compact native swipe.
-  const pinnedLayout = !reduced;
+  const swiperRef = useRef<SwiperClass | null>(null);
 
   return (
-    <section ref={root} className={clsx("relative bg-ivory", pinnedLayout && "md:overflow-hidden")}>
-      <div
-        className={clsx(
-          "flex flex-col py-16",
-          pinnedLayout && "md:min-h-[100svh] md:justify-center md:py-0",
-        )}
-      >
-        {/* Heading + hint share the pinned frame, staying visible while cards glide */}
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 md:flex-row md:items-end md:justify-between md:px-10">
+    <section className="bg-ivory py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             align="left"
             kicker="Tour packages"
             title="Journeys worth the flight"
             subtitle="Handpicked itineraries, each crafted around a different side of Vietnam."
           />
-          <div className="hidden items-center gap-2 pb-2 text-sm font-semibold text-forest/70 md:flex">
-            <span>Scroll to explore</span>
-            <ArrowRight className="h-4 w-4 motion-safe:animate-[nudge_1.4s_ease-in-out_infinite]" />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Previous tours"
+              onClick={() => swiperRef.current?.slidePrev()}
+              className="grid h-11 w-11 place-items-center rounded-full border border-forest/25 text-forest transition-colors hover:bg-forest hover:text-ivory"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next tours"
+              onClick={() => swiperRef.current?.slideNext()}
+              className="grid h-11 w-11 place-items-center rounded-full border border-forest/25 text-forest transition-colors hover:bg-forest hover:text-ivory"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </button>
           </div>
-        </div>
-
-        <div
-          ref={track}
-          className={clsx(
-            "mt-10 flex gap-6 px-6 md:px-10 [&>*]:w-[80vw] sm:[&>*]:w-[360px] [&>*]:flex-none",
-            // Native horizontal scroll whenever the GSAP pin is not driving it.
-            reduced ? "overflow-x-auto" : "max-md:overflow-x-auto",
-          )}
-        >
-          {tourList.map((t) => (
-            <TourCard key={t.id} tour={t} />
-          ))}
-          {/* trailing spacer so the last card can clear the right edge under scrub */}
-          <div aria-hidden className="hidden !w-[10vw] flex-none md:block" />
         </div>
       </div>
 
-      <style>{`@keyframes nudge {0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}`}</style>
+      <FadeUp className="mt-10">
+        <Swiper
+          modules={[A11y, Autoplay]}
+          onSwiper={(s) => (swiperRef.current = s)}
+          spaceBetween={24}
+          slidesPerView={1.15}
+          grabCursor
+          autoplay={prefersReducedMotion() ? false : { delay: 4000, disableOnInteraction: true }}
+          breakpoints={{
+            640: { slidesPerView: 2.15 },
+            1024: { slidesPerView: 3.1 },
+            1280: { slidesPerView: 3.4 },
+          }}
+          className="!px-6 !pb-2 md:!px-10"
+        >
+          {tourList.map((t) => (
+            <SwiperSlide key={t.id} className="!h-auto">
+              <TourCard tour={t} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </FadeUp>
     </section>
   );
 }
