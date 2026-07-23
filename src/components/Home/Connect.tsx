@@ -41,44 +41,79 @@ export default function ContactUs({
     description = "Share your ideas with our local expert team – we’re here to listen and help you shape a meaningful journey through Indochina.",
     ctaText = "Let’s Plan Together",
     ctaHref = "/tailor",
-    whatsappNumber = "+84 96 219 35 27",
-   
+    whatsappNumber = "+84 35 914 4620",
+    facebookUrl = "https://www.facebook.com/61578139232634/", // Added your Facebook link
 }: ContactUsProps) {
+    // Strip spaces and special characters for a valid WhatsApp API link
+    const cleanWhatsapp = whatsappNumber.replace(/\D/g, "");
+
     return (
-        <section className="w-full  bg-rose-50">
-            <div className="grid w-full grid-cols-1 gap-8 text-center lg:text-left p-4 md:px-40 lg:grid-cols-12 lg:gap-12 lg:py-20">
-                <div className="lg:col-span-6">
-                    {subtitle ? (
-                        <p className="mb-3 inline-flex rounded-full bg-white/70 px-4 py-1 text-sm font-semibold text-blue-600 ring-1 ring-rose-200">
-                            {subtitle}
+        <section className="w-full bg-rose-50 py-12 lg:py-20">
+            <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-12">
+                <div className="grid w-full grid-cols-1 gap-10 text-center lg:grid-cols-12 lg:gap-12 lg:text-left items-center">
+                    
+                    {/* Content Left Column */}
+                    <div className="flex flex-col items-center lg:items-start lg:col-span-6 xl:col-span-6">
+                        {subtitle ? (
+                            <p className="mb-4 inline-flex rounded-full bg-white/70 px-4 py-1.5 text-sm font-semibold text-blue-600 ring-1 ring-rose-200">
+                                {subtitle}
+                            </p>
+                        ) : null}
+
+                        <h2 className="whitespace-pre-line text-3xl font-extrabold leading-tight text-neutral-900 md:text-4xl lg:text-5xl">
+                            {title}
+                        </h2>
+
+                        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-700">
+                            {description}
                         </p>
-                    ) : null}
+                    </div>
 
-                    <h2 className="whitespace-pre-line text-3xl font-extrabold leading-tight text-neutral-900 md:text-4xl">
-                        {title}
-                    </h2>
+                    {/* CTA Right Column */}
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center lg:justify-end gap-4 items-center lg:col-span-6 xl:col-span-6">
+                        
+                        {/* Primary CTA */}
+                        <Link
+                            href={ctaHref}
+                            className="flex w-full sm:w-auto items-center justify-center rounded-full bg-blue-600 px-8 py-3.5 text-base font-bold text-white shadow-md transition-all hover:bg-blue-700 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-rose-50"
+                        >
+                            {ctaText}
+                        </Link>
 
-                    <p className="mt-4 max-w-2xl text-lg leading-8 text-neutral-700">
-                        {description}
-                    </p>
-                </div>
-                <div className="lg:col-span-6 flex justify-end gap-6 items-center">
-                    <Link
-                        href={ctaHref}
-                        className="flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
-                        {ctaText}
-                    </Link>
+                        {/* Secondary CTA: WhatsApp */}
+                        <a
+                            href={`https://wa.me/${cleanWhatsapp}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-white/80 pr-5 pl-2 py-2 text-sm font-semibold text-neutral-800 ring-1 ring-neutral-200 transition-all hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:ring-offset-rose-50"
+                            aria-label={`Chat with us on WhatsApp at ${whatsappNumber}`}
+                        >
+                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-green-600 ring-1 ring-green-100 transition-colors group-hover:bg-green-500 group-hover:text-white">
+                                <MessageCircle className="h-5 w-5" /> 
+                            </span>
+                            <div className="leading-tight text-left">
+                                <div className="text-[11px] text-neutral-500 font-bold uppercase tracking-wider">Chat with us</div>
+                                <div className="text-base font-bold text-neutral-900 leading-none mt-0.5">{whatsappNumber}</div>
+                            </div>
+                        </a>
 
-                    <div
-                        className="group inline-flex items-center gap-3 rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-neutral-800 ring-1 ring-neutral-200 transition hover:bg-white"
-                    >
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white ring-1 ring-neutral-200">
-                            <Connect className="h-6 w-6" />
-                        </span>
-                        <div className="leading-tight">
-                            <div className="text-base text-neutral-900">{whatsappNumber}</div>
-                        </div>
+                        {/* Tertiary CTA: Facebook */}
+                        <a
+                            href={facebookUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-white/80 pr-5 pl-2 py-2 text-sm font-semibold text-neutral-800 ring-1 ring-neutral-200 transition-all hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-rose-50"
+                            aria-label="Visit our Facebook page"
+                        >
+                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                                <Facebook className="h-5 w-5" /> 
+                            </span>
+                            <div className="leading-tight text-left">
+                                <div className="text-[11px] text-neutral-500 font-bold uppercase tracking-wider">Follow us</div>
+                                <div className="text-base font-bold text-neutral-900 leading-none mt-0.5">Facebook</div>
+                            </div>
+                        </a>
+
                     </div>
                 </div>
             </div>
