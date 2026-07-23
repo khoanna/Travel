@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,9 +9,15 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Velogo Travel",
-  description: "Explore the world with Velogo Travel",
+  title: "Velogo Travel — Vietnam Beyond the Guidebooks",
+  description: "Curated, personal journeys through Vietnam and Indochina.",
 };
 
 export default function RootLayout({
@@ -21,9 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} antialiased`}
-      >
+      <body className={`${inter.variable} ${fraunces.variable} bg-ivory text-ink antialiased`}>
         <Navbar />
         {children}
         <Footer />

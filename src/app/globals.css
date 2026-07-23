@@ -1,73 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Editorial Luxe palette */
+  --color-forest: #0f3d2e;
+  --color-jade: #16513c;
+  --color-sage: #2f6d5b;
+  --color-gold: #c9a24a;
+  --color-ivory: #f5efe2;
+  --color-ink: #14261d;
+  --color-background: #f5efe2;
+
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f5efe2;
+  --foreground: #14261d;
+}
+
+html {
+  scrollbar-width: none; /* Firefox: hide native, we render ProgressRail */
+}
+html::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Fix z-index issues with Swiper and Modal */
-.swiper {
-  z-index: 1 !important;
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), Georgia, serif;
 }
 
-.swiper-slide {
-  z-index: 1 !important;
+/* Lenis smooth-scroll required styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Respect reduced motion: neutralize Lenis if forced */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-.swiper-button-next,
-.swiper-button-prev {
-  z-index: 10 !important;
-}
-
-.swiper-pagination {
-  z-index: 10 !important;
-}
-
-.swiper-container {
-  z-index: 1 !important;
-}
-
-.swiper-wrapper {
-  z-index: 1 !important;
-}
-
-/* Force all swiper related elements to low z-index */
-[class*="swiper"] {
-  z-index: 1 !important;
-}
-
-/* Ensure modal backdrop covers everything */
-[role="dialog"][aria-modal="true"] {
-  z-index: 999999 !important;
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-}
-
-/* Force modal content to be on top */
-[role="dialog"][aria-modal="true"] > div {
-  z-index: 1000000 !important;
-  position: relative !important;
-}
+/* Keep Swiper below modals */
+[class*="swiper"] { z-index: 1; }
+.swiper-button-next, .swiper-button-prev, .swiper-pagination { z-index: 10; }
