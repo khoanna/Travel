@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Award } from "lucide-react";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 // Swiper (slider)
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -35,32 +36,22 @@ export default function WhyTravelWithUs() {
       </div>
 
       {/* ======= Content ======= */}
-      <div className="mx-auto flex max-w-7xl flex-col items-center px-6 py-16 text-center text-black md:px-10 md:py-24">
-        <span className="inline-flex items-center rounded-full border border-blue-300/60 bg-white/10 px-4 py-1.5 text-sm font-semibold text-red-400 backdrop-blur">
-          What make us different?
-        </span>
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-6 py-16 text-center text-ink md:px-10 md:py-24">
+        <SectionHeading
+          kicker="What makes us different?"
+          title="Why travel with Velogo Travel?"
+          subtitle="Velogo Travel offers a variety of options for group sizes short-term tourism in Vietnam. These tours are designed to provide travelers with an authentic and memorable experience, exploring the country's natural beauty and vibrant culture. Velogo Travel ensures well-planned itineraries that combine relaxation with adventure. The tours are ideal for those who wish to discover the essence of Vietnam in short time."
+        />
 
-        <h2 className="mt-5 text-3xl font-extrabold tracking-tight md:text-6xl">
-          Why travel with Velogo Travel?
-        </h2>
-
-        <p className="mx-auto mt-4 max-w-5xl text-balance text-base /90 md:text-lg">
-          Velogo Travel offers a variety of options for group sizes short-term tourism in Vietnam.
-          These tours are designed to provide travelers with an authentic and memorable experience,
-          exploring the country&apos;s natural beauty and vibrant culture. Velogo Travel ensures
-          well-planned itineraries that combine relaxation with adventure. The tours are ideal for
-          those who wish to discover the essence of Vietnam in short time.
-        </p>
-
-        {/* ======= Features (glassmorphism nhẹ) ======= */}
+        {/* ======= Features (glassmorphism) ======= */}
         <div className="mt-10 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="mx-auto flex w-full max-w-[520px] items-center gap-4 rounded-3xl bg-white/85 p-4 text-left text-neutral-900 shadow-sm ring-1 ring-white/40 backdrop-blur-md transition hover:bg-white"
+              className="mx-auto flex w-full max-w-[520px] items-center gap-4 rounded-3xl bg-ivory/85 p-4 text-left text-ink shadow-sm ring-1 ring-ivory/40 backdrop-blur-md transition hover:bg-ivory"
             >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 ring-1 ring-blue-100">
-                <Award className="h-6 w-6 text-blue-600" />
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 ring-1 ring-gold/30">
+                <Award className="h-6 w-6 text-forest" />
               </span>
               <p className="font-semibold">{f.title}</p>
             </div>
@@ -68,16 +59,16 @@ export default function WhyTravelWithUs() {
         </div>
       </div>
 
-      {/* ======= Traveler Moments (Slider hiện đại) ======= */}
+      {/* ======= Traveler Moments (Slider) ======= */}
       <div className="mx-auto max-w-7xl px-6 pb-16 md:px-10">
         <div className="mb-6 flex items-end justify-between gap-4">
           <h3 className="text-2xl font-bold text-center m-auto">Traveler Moments</h3>
         </div>
 
-        <div className="group relative rounded-3xl bg-white/8 p-4 ring-1 ring-white/15 backdrop-blur">
-          {/* arrows - chỉ hiện khi hover trên desktop */}
+        <div className="group relative rounded-3xl bg-ivory/8 p-4 ring-1 ring-ivory/15 backdrop-blur">
+          {/* arrows - only visible on desktop hover */}
           <button
-            className="why-prev cursor-pointer absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/95 p-2 text-neutral-800 shadow transition hover:bg-white md:group-hover:inline-flex"
+            className="why-prev cursor-pointer absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-ivory/95 p-2 text-ink shadow transition hover:bg-ivory md:group-hover:inline-flex"
             aria-label="Prev"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" stroke="currentColor" fill="none" strokeWidth="2">
@@ -85,7 +76,7 @@ export default function WhyTravelWithUs() {
             </svg>
           </button>
           <button
-            className="why-next cursor-pointer absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/95 p-2 text-neutral-800 shadow transition hover:bg-white md:group-hover:inline-flex"
+            className="why-next cursor-pointer absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-ivory/95 p-2 text-ink shadow transition hover:bg-ivory md:group-hover:inline-flex"
             aria-label="Next"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" stroke="currentColor" fill="none" strokeWidth="2">
@@ -110,7 +101,7 @@ export default function WhyTravelWithUs() {
           >
             {FEEDBACK_IMAGES.map((src, i) => (
               <SwiperSlide key={src}>
-                <figure className="group/fig overflow-hidden rounded-2xl bg-white/6 shadow-sm ring-1 ring-white/15">
+                <figure className="group/fig overflow-hidden rounded-2xl bg-ivory/6 shadow-sm ring-1 ring-ivory/15">
                   <div className="relative h-56 w-full md:h-64 lg:h-72">
                     <Image
                       src={src}
@@ -120,8 +111,8 @@ export default function WhyTravelWithUs() {
                       className="object-cover transition-transform duration-500 group-hover/fig:scale-[1.04]"
                       loading="lazy"
                     />
-                    {/* overlay cực nhẹ cho cảm giác chiều sâu, không làm tối */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
+                    {/* subtle depth overlay */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/10 via-transparent to-transparent" />
                   </div>
                 </figure>
               </SwiperSlide>

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ImageParallax from "@/components/motion/ImageParallax";
 
 type ExpItem = { id: number; title: string; src: string };
 
@@ -19,25 +21,17 @@ export default function ExperiencesShowcase() {
     };
 
     return (
-        <section className="relative w-full bg-white py-14 md:py-20">
+        <section className="relative w-full bg-ivory py-14 md:py-20">
             <div className="mx-auto max-w-7xl px-6 md:px-10">
                 {/* Header */}
-                <div className="text-center">
-                    <span className="inline-flex items-center rounded-full border border-blue-300 bg-white px-4 py-1.5 text-sm font-semibold text-red-400 shadow-sm">
-                        Experiences
-                    </span>
-                    <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-neutral-900 md:text-5xl">
-                        Beyond Tours, It’s Your Personal Story in Vietnam
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-5xl text-base leading-7 text-neutral-600 md:text-lg">
-                        Travel isn’t just about seeing new places — it’s about connecting with them on a deeper level.
-                        With a deep knowledge of Indochina, we ensure every trip resonates with authenticity and offers
-                        moments of discovery that are uniquely yours.
-                    </p>
-                </div>
+                <SectionHeading
+                    kicker="Experiences"
+                    title="Beyond Tours, It's Your Personal Story in Vietnam"
+                    subtitle="Travel isn't just about seeing new places — it's about connecting with them on a deeper level. With a deep knowledge of Indochina, we ensure every trip resonates with authenticity and offers moments of discovery that are uniquely yours."
+                />
 
                 <div
-                    className=" mt-10 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-6 lg:h-[550px]"
+                    className="mt-10 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-6 lg:h-[550px]"
                 >
                     <div className="order-1 lg:order-none lg:row-span-5">
                         <ExpCard className="h-64 sm:h-72 lg:h-full" item={ITEMS[0]} />
@@ -52,16 +46,14 @@ export default function ExperiencesShowcase() {
                     </div>
 
                     <div
-                        className=" order-3 lg:order-none lg:col-span-2 lg:row-span-3 lg:col-start-3 lg:row-start-1">
+                        className="order-3 lg:order-none lg:col-span-2 lg:row-span-3 lg:col-start-3 lg:row-start-1">
                         <ExpCard className="h-64 sm:h-72 lg:h-full" item={ITEMS[2]} />
                     </div>
 
-                    <div className=" order-4 lg:order-none lg:col-span-2 lg:row-span-3 lg:col-start-3 lg:row-start-4">
+                    <div className="order-4 lg:order-none lg:col-span-2 lg:row-span-3 lg:col-start-3 lg:row-start-4">
                         <ExpCard className="h-64 sm:h-72 lg:h-full" item={ITEMS[3]} />
                     </div>
                 </div>
-
-
             </div>
         </section>
     );
@@ -71,8 +63,8 @@ export default function ExperiencesShowcase() {
 function ExpCard({ item, className = "" }: { item: ExpItem; className?: string }) {
     return (
         <article className={`relative overflow-hidden rounded-[28px] ring-1 ring-black/5 shadow-sm ${className}`}>
-            {/* dùng h-full để fill ô lưới */}
-            <div className="relative h-full">
+            {/* use h-full to fill grid cell */}
+            <ImageParallax className="relative h-full" distance={30}>
                 <Image
                     src={item.src}
                     alt={item.title}
@@ -80,11 +72,11 @@ function ExpCard({ item, className = "" }: { item: ExpItem; className?: string }
                     className="object-cover"
                     sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                 />
-                <div className="absolute inset-0 rounded-[28px] bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-                <h3 className="absolute inset-x-0 bottom-0 z-10 p-6 text-2xl font-extrabold leading-tight text-white drop-shadow">
+                <div className="absolute inset-0 rounded-[28px] bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
+                <h3 className="absolute inset-x-0 bottom-0 z-10 p-6 text-2xl font-extrabold leading-tight text-ivory drop-shadow">
                     {item.title}
                 </h3>
-            </div>
+            </ImageParallax>
         </article>
     );
 }
@@ -95,21 +87,21 @@ function StatCta({ className = "", onClick }: { className?: string; onClick: () 
     return (
         <div
             className={[
-                "flex flex-col items-center justify-between gap-4 rounded-[28px] bg-blue-600 px-8 py-4 text-white",
+                "flex flex-col items-center justify-between gap-4 rounded-[28px] bg-forest px-8 py-4 text-ivory",
                 "sm:flex-row sm:gap-6",
                 className,
             ].join(" ")}
         >
             <div className="text-center sm:text-left">
                 <div className="font-bold leading-none text-2xl">200+</div>
-                <div className="text-sm font-medium text-blue-50/90 md:text-base">
+                <div className="text-sm font-medium text-ivory/80 md:text-base">
                     Various destinations and tours
                 </div>
             </div>
 
             <button
                 onClick={onClick}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-blue-700 shadow-sm transition-colors hover:bg-blue-50"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink shadow-sm transition-colors hover:brightness-105"
                 aria-label="View all experiences"
             >
                 View all <ArrowRight className="h-4 w-4" />
