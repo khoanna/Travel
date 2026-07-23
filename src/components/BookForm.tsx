@@ -126,18 +126,18 @@ export default function BookingModal({
         "
             >
                 {/* Header */}
-                <div className="relative border-b border-neutral-100 bg-gradient-to-t from-white via-white to-pink-50 px-5 pb-5 pt-6 sm:px-6 md:px-8">
-                    <h3 className="text-center text-2xl font-extrabold text-neutral-900 md:text-3xl">
+                <div className="relative border-b border-neutral-100 bg-forest px-5 pb-5 pt-6 sm:px-6 md:px-8">
+                    <h3 className="text-center text-2xl font-extrabold text-ivory md:text-3xl">
                         SEND MY INQUIRY
                     </h3>
-                    <p className="mt-1 text-center text-sm text-neutral-500">
+                    <p className="mt-1 text-center text-sm text-ivory/80">
                         Don’t hesitate to fill the form below — get free quotation within 2hrs ✨
                     </p>
 
                     <button
                         onClick={onClose}
                         aria-label="Close"
-                        className="absolute right-4 top-4 inline-flex rounded-full p-2 text-neutral-500 hover:bg-neutral-100"
+                        className="absolute right-4 top-4 inline-flex rounded-full p-2 text-ivory/80 hover:bg-white/10"
                     >
                         <X className="h-5 w-5" />
                     </button>
@@ -291,7 +291,7 @@ export default function BookingModal({
 
                             <button
                                 type="submit"
-                                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm hover:bg-blue-700"
+                                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-ink shadow-sm hover:brightness-105"
                                 disabled={loading}
                            >
                                 {loading ? "Sending..." : "Send Your Request"}
@@ -323,7 +323,7 @@ function SectionTitle({
 }) {
     return (
         <div className="flex items-start gap-3">
-            <span className="mt-0.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 font-bold text-pink-700 ring-1 ring-pink-200">
+            <span className="mt-0.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-gold/20 font-bold text-forest ring-1 ring-gold/40">
                 {index}
             </span>
             <div>
@@ -352,7 +352,7 @@ function Input({
     return (
         <label className="group block">
             <span className="mb-1.5 block text-sm font-semibold text-neutral-700">
-                {label} {required && <span className="text-pink-600">*</span>}
+                {label} {required && <span className="text-gold">*</span>}
             </span>
             <div className="relative">
                 {icon && (
@@ -365,7 +365,7 @@ function Input({
                     type={type}
                     placeholder={placeholder}
                     required={required}
-                    className={`w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[15px] outline-none placeholder:text-neutral-400 focus:border-pink-300 focus:ring-4 focus:ring-pink-100 ${icon ? "pl-9" : ""
+                    className={`w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[15px] outline-none placeholder:text-neutral-400 focus:border-gold focus:ring-4 focus:ring-gold/30 ${icon ? "pl-9" : ""
                         }`}
                 />
             </div>
@@ -389,7 +389,7 @@ function Select({
     return (
         <label className="group block">
             <span className="mb-1.5 block text-sm font-semibold text-neutral-700">
-                {label} {required && <span className="text-pink-600">*</span>}
+                {label} {required && <span className="text-gold">*</span>}
             </span>
             <div className="relative">
                 {icon && (
@@ -400,7 +400,7 @@ function Select({
                 <select
                     name={name}
                     required={required}
-                    className={`w-full appearance-none rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[15px] outline-none focus:border-pink-300 focus:ring-4 focus:ring-pink-100 ${icon ? "pl-9" : ""
+                    className={`w-full appearance-none rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[15px] outline-none focus:border-gold focus:ring-4 focus:ring-gold/30 ${icon ? "pl-9" : ""
                         }`}
                 >
                     {options.map((o) => (
@@ -445,7 +445,7 @@ function Textarea({
                     name={name}
                     rows={rows}
                     placeholder={placeholder}
-                    className={`w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[15px] outline-none placeholder:text-neutral-400 focus:border-pink-300 focus:ring-4 focus:ring-pink-100 ${icon ? "pl-9" : ""
+                    className={`w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-[15px] outline-none placeholder:text-neutral-400 focus:border-gold focus:ring-4 focus:ring-gold/30 ${icon ? "pl-9" : ""
                         }`}
                 />
             </div>
