@@ -127,7 +127,7 @@ export default function BookingModal({
             >
                 {/* Header */}
                 <div className="relative border-b border-neutral-100 bg-forest px-5 pb-5 pt-6 sm:px-6 md:px-8">
-                    <h3 className="text-center text-2xl font-extrabold text-ivory md:text-3xl">
+                    <h3 className="text-center font-display text-2xl font-bold text-ivory md:text-3xl">
                         SEND MY INQUIRY
                     </h3>
                     <p className="mt-1 text-center text-sm text-ivory/80">
@@ -327,7 +327,7 @@ function SectionTitle({
                 {index}
             </span>
             <div>
-                <h4 className="text-xl font-extrabold text-neutral-900 md:text-2xl">{title}</h4>
+                <h4 className="font-display text-xl font-bold text-ink md:text-2xl">{title}</h4>
                 {subtitle && <p className="mt-1 text-sm text-neutral-500">{subtitle}</p>}
             </div>
         </div>

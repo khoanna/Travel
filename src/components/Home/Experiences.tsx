@@ -74,7 +74,7 @@ function ExpCard({ item, className = "" }: { item: ExpItem; className?: string }
                 />
             </ImageParallax>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
-            <h3 className="absolute inset-x-0 bottom-0 z-10 p-6 text-2xl font-extrabold leading-tight text-ivory drop-shadow">
+            <h3 className="absolute inset-x-0 bottom-0 z-10 p-6 font-display text-2xl font-bold leading-tight text-ivory drop-shadow">
                 {item.title}
             </h3>
         </article>
@@ -93,7 +93,7 @@ function StatCta({ className = "", onClick }: { className?: string; onClick: () 
             ].join(" ")}
         >
             <div className="text-center sm:text-left">
-                <div className="font-bold leading-none text-2xl">200+</div>
+                <div className="font-display font-bold leading-none text-2xl">200+</div>
                 <div className="text-sm font-medium text-ivory/80 md:text-base">
                     Various destinations and tours
                 </div>
