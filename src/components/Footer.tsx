@@ -18,13 +18,13 @@ import { FaTiktok } from "react-icons/fa6";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-neutral-200 bg-white">
+    <footer className="border-t border-ivory/15 bg-forest text-ivory">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
         {/* Top grid */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Col 1: Company */}
           <div>
-            <h3 className="text-xl font-semibold text-neutral-900">Seni World</h3>
+            <h3 className="font-display text-xl font-semibold text-gold">Seni World</h3>
             <ul className="mt-5 space-y-3">
               <FooterNavLink href="/about">About Us</FooterNavLink>
               <FooterNavLink href="/team">Our Team</FooterNavLink>
@@ -37,17 +37,17 @@ export default function Footer() {
 
           {/* Col 2: Contact */}
           <div>
-            <h3 className="text-xl font-semibold text-neutral-900">Get in Touch</h3>
+            <h3 className="font-display text-xl font-semibold text-gold">Get in Touch</h3>
 
-            <ul className="mt-5 space-y-4 text-neutral-700">
+            <ul className="mt-5 space-y-4 text-ivory/80">
               <FooterInfo icon={<MapIcon className="h-5 w-5" />}>
-                <div  className="cursor-pointer hover:text-blue-600">
+                <div className="cursor-pointer hover:text-gold">
                   33 Alley 193 Trung Kinh, Cau Giay, Ha Noi
                 </div>
               </FooterInfo>
 
               <FooterInfo icon={<Phone className="h-5 w-5" />}>
-                <a href="tel:+84962193527" className="hover:text-blue-600">
+                <a href="tel:+84962193527" className="hover:text-gold">
                   +84 96 219 35 27
                 </a>
               </FooterInfo>
@@ -55,7 +55,7 @@ export default function Footer() {
               <FooterInfo icon={<Mail className="h-5 w-5" />}>
                 <a
                   href="mailto:velogotravel@gmail.com"
-                  className="break-all hover:text-blue-600"
+                  className="break-all hover:text-gold"
                 >
                   velogotravel@gmail.com
                 </a>
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Col 3: Useful links */}
           <div>
-            <h3 className="text-xl font-semibold text-neutral-900">Useful Links</h3>
+            <h3 className="font-display text-xl font-semibold text-gold">Useful Links</h3>
             <ul className="mt-5 space-y-3">
               <FooterNavLink href="/trip-planning/seniors">
                 Trip Planning for Seniors
@@ -86,7 +86,7 @@ export default function Footer() {
 
           {/* Col 4: Social + TA badge */}
           <div>
-            <h3 className="text-xl font-semibold text-neutral-900">Follow us</h3>
+            <h3 className="font-display text-xl font-semibold text-gold">Follow us</h3>
 
             <div className="mt-5 flex items-center gap-3">
               <SocialIcon href="https://www.facebook.com/profile.php?id=61578139232634" label="Facebook">
@@ -107,15 +107,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 border-t border-neutral-200 pt-6 text-sm text-neutral-600">
+        <div className="mt-12 border-t border-ivory/15 pt-6 text-sm text-ivory/80">
           <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
             <p>© 2025 Velogo. All rights reserved.</p>
             <div className="flex items-center gap-4">
-              <Link href="/privacy" className="hover:text-blue-600">
+              <Link href="/privacy" className="hover:text-gold">
                 Privacy Policy
               </Link>
-              <span className="text-neutral-300">•</span>
-              <Link href="/terms" className="hover:text-blue-600">
+              <span className="text-ivory/30">•</span>
+              <Link href="/terms" className="hover:text-gold">
                 Terms & Conditions
               </Link>
             </div>
@@ -139,9 +139,9 @@ function FooterNavLink({
     <li>
       <Link
         href={href}
-        className="group inline-flex items-center gap-2 text-neutral-700 hover:text-blue-600"
+        className="group inline-flex items-center gap-2 text-ivory/80 hover:text-gold"
       >
-        <span className="grid h-5 w-5 place-items-center rounded bg-neutral-100 text-neutral-500 transition group-hover:bg-blue-50 group-hover:text-blue-600">
+        <span className="grid h-5 w-5 place-items-center rounded bg-ivory/10 text-ivory/60 transition group-hover:bg-gold/20 group-hover:text-gold">
           <ArrowRight className="h-3.5 w-3.5" />
         </span>
         <span>{children}</span>
@@ -159,7 +159,7 @@ function FooterInfo({
 }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-neutral-100 text-neutral-600">
+      <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-ivory/10 text-ivory/60">
         {icon}
       </span>
       <span className="leading-6">{children}</span>
@@ -181,7 +181,7 @@ function SocialIcon({
       target="_blank"
       href={href}
       aria-label={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-700 ring-1 ring-transparent transition hover:bg-blue-50 hover:text-blue-600 hover:ring-blue-200"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ivory/10 text-ivory ring-1 ring-transparent transition hover:bg-ivory/20 hover:ring-ivory/30"
     >
       {children}
     </Link>
