@@ -1,21 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { WHATSAPP_NUMBER, WHATSAPP_HREF } from "@/lib/contact";
+import {
+  BRAND_NAME,
+  ADDRESS,
+  PHONE_NUMBER,
+  PHONE_HREF,
+  WHATSAPP_HREF,
+  ZALO_HREF,
+  FACEBOOK_HREF,
+} from "@/lib/contact";
 import {
   ArrowRight,
   Phone,
   Mail,
   MapPin,
   Facebook,
-  Instagram,
-  Twitter,
   Youtube,
   Pin,
   TicketCheckIcon,
   MapIcon,
 } from "lucide-react";
-import { FaTiktok } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -25,7 +30,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Col 1: Company */}
           <div>
-            <h3 className="font-display text-xl font-semibold text-gold">Seni World</h3>
+            <h3 className="font-display text-xl font-semibold text-gold">{BRAND_NAME}</h3>
             <ul className="mt-5 space-y-3">
               <FooterNavLink href="/about">About Us</FooterNavLink>
               <FooterNavLink href="/team">Our Team</FooterNavLink>
@@ -42,20 +47,32 @@ export default function Footer() {
 
             <ul className="mt-5 space-y-4 text-ivory/80">
               <FooterInfo icon={<MapIcon className="h-5 w-5" />}>
-                <div className="cursor-pointer hover:text-gold">
-                  33 Alley 193 Trung Kinh, Cau Giay, Ha Noi
-                </div>
+                <div>{ADDRESS}</div>
               </FooterInfo>
 
               <FooterInfo icon={<Phone className="h-5 w-5" />}>
-                <a
-                  href={WHATSAPP_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold"
-                >
-                  {WHATSAPP_NUMBER} (WhatsApp)
+                <a href={PHONE_HREF} className="hover:text-gold">
+                  {PHONE_NUMBER}
                 </a>
+                <span className="block text-sm text-ivory/60">
+                  <a
+                    href={WHATSAPP_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold"
+                  >
+                    WhatsApp
+                  </a>
+                  {" · "}
+                  <a
+                    href={ZALO_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold"
+                  >
+                    Zalo
+                  </a>
+                </span>
               </FooterInfo>
 
               <FooterInfo icon={<Mail className="h-5 w-5" />}>
@@ -95,17 +112,8 @@ export default function Footer() {
             <h3 className="font-display text-xl font-semibold text-gold">Follow us</h3>
 
             <div className="mt-5 flex items-center gap-3">
-              <SocialIcon href="https://www.facebook.com/profile.php?id=61578139232634" label="Facebook">
+              <SocialIcon href={FACEBOOK_HREF} label="Facebook">
                 <Facebook className="h-4 w-4" />
-              </SocialIcon>
-              <SocialIcon href="https://www.instagram.com/velogotravel" label="Instagram">
-                <Instagram className="h-4 w-4" />
-              </SocialIcon>
-              <SocialIcon href="https://x.com/Velogotravel" label="Twitter / X">
-                <Twitter className="h-4 w-4" />
-              </SocialIcon>
-              <SocialIcon href="https://www.tiktok.com/@velogo.vietnam.tr" label="Tiktok">
-                <FaTiktok className="h-4 w-4" />
               </SocialIcon>
             </div>
 
@@ -115,7 +123,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 border-t border-ivory/15 pt-6 text-sm text-ivory/80">
           <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
-            <p>© 2025 Velogo. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <Link href="/privacy" className="hover:text-gold">
                 Privacy Policy

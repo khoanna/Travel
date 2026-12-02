@@ -23,7 +23,7 @@ export default function FeaturesSection({
     <section className={clsx("mx-auto bg-ivory w-full px-6 md:px-10 py-16 md:py-24", className)}>
       <SectionHeading
         kicker="Why choose us"
-        title="Travel smarter with Velogo"
+        title="Travel smarter with Vimogo Travel"
         subtitle="Experiences crafted for those who want more than just a tour — they want a story."
       />
       <Stagger className="mt-14 grid grid-cols-1 gap-x-16 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -60,7 +60,7 @@ export const DEFAULT_ITEMS: FeatureItem[] = [
   {
     title: "Authentic Local Experiences",
     description:
-      "At Seniworld, we bring you closer to the soul of Indochina – experiences that only locals can share with you.",
+      "At Vimogo Travel, we bring you closer to the soul of Indochina – experiences that only locals can share with you.",
     icon: <Soup className="h-10 w-10 text-forest" />,
   },
   {

@@ -39,8 +39,8 @@ export default function WhyTravelWithUs() {
       <div className="mx-auto flex max-w-7xl flex-col items-center px-6 py-16 text-center text-ink md:px-10 md:py-24">
         <SectionHeading
           kicker="What makes us different?"
-          title="Why travel with Velogo Travel?"
-          subtitle="Velogo Travel offers a variety of options for group sizes short-term tourism in Vietnam. These tours are designed to provide travelers with an authentic and memorable experience, exploring the country's natural beauty and vibrant culture. Velogo Travel ensures well-planned itineraries that combine relaxation with adventure. The tours are ideal for those who wish to discover the essence of Vietnam in short time."
+          title="Why travel with Vimogo Travel?"
+          subtitle="Vimogo Travel offers a variety of options for group sizes short-term tourism in Vietnam. These tours are designed to provide travelers with an authentic and memorable experience, exploring the country's natural beauty and vibrant culture. Vimogo Travel ensures well-planned itineraries that combine relaxation with adventure. The tours are ideal for those who wish to discover the essence of Vietnam in short time."
         />
 
         {/* ======= Features (glassmorphism) ======= */}

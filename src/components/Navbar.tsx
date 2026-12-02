@@ -80,7 +80,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/Logo.png" alt="Velogo" width={120} height={40} />
+          <Image src="/Logo.png" alt="Vimogo Travel" width={160} height={32} className="h-8 w-auto" priority />
         </Link>
 
         {/* Desktop Nav */}
@@ -310,7 +310,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       >
         {/* Header solid background */}
         <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-neutral-200">
-          <Image src="/Logo.png" alt="Velogo" width={110} height={36} />
+          <Image src="/Logo.png" alt="Vimogo Travel" width={140} height={28} className="h-7 w-auto" />
           <button
             aria-label="Close menu"
             onClick={onClose}

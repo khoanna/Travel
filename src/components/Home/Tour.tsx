@@ -32,7 +32,7 @@ export default function TopPicksVietnam() {
           </h2>
           <p className="mx-auto mt-3 max-w-3xl text-neutral-700 md:text-lg">
             Handpicked with care and crafted from real travel experiences, these are
-            Seniworld’s top picks to kick-start a journey that’s truly your own.
+            Vimogo Travel’s top picks to kick-start a journey that’s truly your own.
           </p>
         </div>
 

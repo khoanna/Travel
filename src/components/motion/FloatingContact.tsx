@@ -4,11 +4,19 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MessageCircle, X } from "lucide-react";
 import { FaWhatsapp, FaFacebookF } from "react-icons/fa";
+import { SiZalo } from "react-icons/si";
 import { useReducedMotionSafe } from "@/lib/motion/useReducedMotionSafe";
-import { WHATSAPP_HREF, WHATSAPP_NUMBER, FACEBOOK_HREF } from "@/lib/contact";
+import {
+  WHATSAPP_HREF,
+  WHATSAPP_NUMBER,
+  ZALO_HREF,
+  ZALO_NUMBER,
+  FACEBOOK_HREF,
+  FACEBOOK_HANDLE,
+} from "@/lib/contact";
 
 /**
- * Bottom-left speed-dial: a gold trigger that fans out WhatsApp + Facebook
+ * Bottom-left speed-dial: a gold trigger that fans out WhatsApp, Zalo + Facebook
  * quick-contact buttons with labels. Reduced-motion safe.
  */
 export default function FloatingContact() {
@@ -25,10 +33,18 @@ export default function FloatingContact() {
       icon: <FaWhatsapp className="h-6 w-6" />,
     },
     {
+      key: "zalo",
+      href: ZALO_HREF,
+      label: "Chat on Zalo",
+      sub: ZALO_NUMBER,
+      bg: "bg-[#0068FF]",
+      icon: <SiZalo className="h-6 w-6" />,
+    },
+    {
       key: "facebook",
       href: FACEBOOK_HREF,
       label: "Message on Facebook",
-      sub: "@velogotravel",
+      sub: FACEBOOK_HANDLE,
       bg: "bg-[#1877F2]",
       icon: <FaFacebookF className="h-5 w-5" />,
     },

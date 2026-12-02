@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { WHATSAPP_NUMBER, FACEBOOK_HREF } from "@/lib/contact";
 // (Removed the unused next/image import to prevent linting warnings)
 
 /** tiny WhatsApp svg (không cần thêm thư viện) */
@@ -51,8 +52,8 @@ export default function ContactUs({
     description = "Share your ideas with our local expert team – we’re here to listen and help you shape a meaningful journey through Indochina.",
     ctaText = "Let’s Plan Together",
     ctaHref = "/tailor",
-    whatsappNumber = "+84 35 914 4620",
-    facebookUrl = "https://www.facebook.com/61578139232634/",
+    whatsappNumber = WHATSAPP_NUMBER,
+    facebookUrl = FACEBOOK_HREF,
 }: ContactUsProps) {
     // Strip spaces and special characters for a valid WhatsApp API link
     const cleanWhatsapp = whatsappNumber.replace(/\D/g, "");

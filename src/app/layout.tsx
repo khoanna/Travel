@@ -20,7 +20,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Velogo Travel — Vietnam Beyond the Guidebooks",
+  title: "Vimogo Travel — Vietnam Beyond the Guidebooks",
   description: "Curated, personal journeys through Vietnam and Indochina.",
 };
 

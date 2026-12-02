@@ -24,7 +24,7 @@ export const tourList: TourDetail[] = [
         duration: 7,
         type: ["Classic Tour", "Family Holiday", "For senior citizens", "Honeymoon"],
         price: 495,
-        general: "Explore the wonders of Vietnam by cruising through the crowded streets of Hanoi, sailing across the scenic Halong Bay, and being amidst the rich cultural heritage of Ho Chi Minh City. Get involved in one-of-a-kind activities such as floating lanterns in Hoi An and traveling to the Mekong Delta and Cu Chi Tunnels. Begin your fantastic journey today at Seni World!",
+        general: "Explore the wonders of Vietnam by cruising through the crowded streets of Hanoi, sailing across the scenic Halong Bay, and being amidst the rich cultural heritage of Ho Chi Minh City. Get involved in one-of-a-kind activities such as floating lanterns in Hoi An and traveling to the Mekong Delta and Cu Chi Tunnels. Begin your fantastic journey today at Vimogo Travel!",
         special: [
             "Discover bustling markets, vibrant Train Street at night, the Thang Long Imperial Citadel, and Hoan Kiem Lake with Ngoc Son Temple",
             "Sail among breathtaking Halong Bay limestone karsts, explore stunning caves, and enjoy water activities with a sunset party",
@@ -166,7 +166,7 @@ export const tourList: TourDetail[] = [
         destination: ["Sai Gon", "Da Nang", "Ha Noi", "Ha Long"],
         duration: 7,
         price: 479,
-        general: "Experience the highlight moments of Vietnam within a period of seven days, ranging from Ho Chi Minh City’s lively roads to majestic Ha Long Bay. Walk on historical paths through Cu Chi Tunnels, savor Hoi An’s allure, and glide on bay islands surrounded by boulders with green water below. Allow plans to be handled by Seni World as you create fabulous memories!",
+        general: "Experience the highlight moments of Vietnam within a period of seven days, ranging from Ho Chi Minh City’s lively roads to majestic Ha Long Bay. Walk on historical paths through Cu Chi Tunnels, savor Hoi An’s allure, and glide on bay islands surrounded by boulders with green water below. Allow plans to be handled by Vimogo Travel as you create fabulous memories!",
         special: [
             "Experience HCMC energy with visits to Ben Thanh Market, Bitexco Financial Tower’s Sky Deck, Nguyen Hue Walking Street, Saigon Notre-Dame Basilica, and Bui Vien Street",
             "Uncover the historic Cu Chi Tunnels, learn about their construction and wartime use, and experience guerrilla food",
@@ -249,7 +249,7 @@ export const tourList: TourDetail[] = [
         destination: ["Ha Noi", "Ninh Binh", "Halong Bay", "Hue", "Hoi An", "Ho Chi Minh City", "Mekong Delta"],
         duration: 15,
         price: 1795,
-        general: "Experience a 15-day adventure in Vietnam that takes you from the bustling Hanoi streets to the peaceful waters of Halong Bay, Hue’s beautiful city, and Hoi An’s twinkling lights. Along the journey, sample street food by Vespa, explore ancient fortresses, cruise through limestone landscapes, and stroll through riverside villages in the Mekong Delta. As Seni World takes care of all your requirements, you can just unwind and enjoy all your valuable travel moments.",
+        general: "Experience a 15-day adventure in Vietnam that takes you from the bustling Hanoi streets to the peaceful waters of Halong Bay, Hue’s beautiful city, and Hoi An’s twinkling lights. Along the journey, sample street food by Vespa, explore ancient fortresses, cruise through limestone landscapes, and stroll through riverside villages in the Mekong Delta. As Vimogo Travel takes care of all your requirements, you can just unwind and enjoy all your valuable travel moments.",
         special: [
             "Kick off your Hanoi adventure with a thrilling Vespa night food tour featuring iconic Bún Chả, egg coffee, and hidden street eats",
             "Discover the cultural gems of Hanoi by public bus, from the historic Hoa Lo Prison to the legendary Hoan Kiem Lake and Old Quarter",
@@ -418,7 +418,7 @@ After your meal, return by boat to Chet Say Pier. Your guide and driver will be 
         price: 1584,
         destination: ["Ha Noi", "Ninh Binh", "Halong Bay", "Hue", "Danang", "Hoian", "Ho Chi Minh City", "Mekong Delta"],
         duration: 14,
-        general: "Spend 14 days in Vietnam discovering Hanoi’s vibrant streets, the emerald waters of Halong Bay, the imperial charm of Hue, and the lantern-lit beauty of Hoi An. Along the way, explore ancient temples, scenic countryside, and local life, from cruising the Mekong Delta to uncovering history in Cu Chi. With everything arranged by Seni World, you can simply relax and enjoy each unforgettable moment.",
+        general: "Spend 14 days in Vietnam discovering Hanoi’s vibrant streets, the emerald waters of Halong Bay, the imperial charm of Hue, and the lantern-lit beauty of Hoi An. Along the way, explore ancient temples, scenic countryside, and local life, from cruising the Mekong Delta to uncovering history in Cu Chi. With everything arranged by Vimogo Travel, you can simply relax and enjoy each unforgettable moment.",
         special: [
             "Discover Hanoi’s cultural heart with visits to the Ho Chi Minh Mausoleum, Temple of Literature, Tran Quoc Pagoda, and vibrant Old Quarter",
             "Explore the ancient capital of Hoa Lu and drift through magical caves and limestone peaks on a boat trip in Tam Coc",
@@ -573,7 +573,7 @@ Overnight in Hanoi.`
         duration: 9,
         type: ["Beach Holiday", "Classic Tour", "Family Holiday", "For senior citizens"],
         price: 670,
-        general: "Take on a 9-day trip to get a glimpse of northern and central Vietnam’s best. Start in Hanoi, where you can soak up history, then sail through the stunniưng limestone seascape of Ha Long Bay to wander through Hoi An’s lantern streets and relax in the laid-back atmosphere of Da Nang. Seni World has arranged everything with care, so you can sit back and relish each special moment along the ways",
+        general: "Take on a 9-day trip to get a glimpse of northern and central Vietnam’s best. Start in Hanoi, where you can soak up history, then sail through the stunniưng limestone seascape of Ha Long Bay to wander through Hoi An’s lantern streets and relax in the laid-back atmosphere of Da Nang. Vimogo Travel has arranged everything with care, so you can sit back and relish each special moment along the ways",
         special: [
             "Discover Hanoi’s rich heritage with visits to the Ho Chi Minh Mausoleum, Temple of Literature, Tran Quoc Pagoda, and the bustling Old Quarter",
             "Cruise through Ha Long Bay on an overnight journey, kayak through Luon Cave, and hike to Titop Island for panoramic views",
